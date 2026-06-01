@@ -14,7 +14,7 @@ export default function MealPlan({ plan, actions }) {
   }
 
   return (
-    <section className="grid gap-4 2xl:grid-cols-2">
+    <section className="grid gap-6 lg:grid-cols-2">
       {mealKeys.map((mealKey) => (
         <MealCard
           key={mealKey}

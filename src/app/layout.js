@@ -1,3 +1,4 @@
+import ToastProvider from "@/components/ToastProvider";
 import "./globals.css";
 
 export const metadata = {
@@ -8,7 +9,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full bg-[#f7f7f2]">{children}</body>
+      <body className="min-h-full bg-[#f7f7f2]">
+        <ToastProvider />
+        {children}
+      </body>
     </html>
   );
 }

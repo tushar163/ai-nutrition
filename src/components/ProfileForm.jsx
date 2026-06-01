@@ -14,11 +14,31 @@ export default function ProfileForm({ profile, setProfile, onCalculate, loading 
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm({ defaultValues: profile, mode: "onBlur" });
+  } = useForm({
+    defaultValues: {
+      name: profile.name,
+      age: profile.age,
+      gender: profile.gender,
+      height: profile.height,
+      weight: profile.weight,
+      activityLevel: profile.activityLevel,
+    },
+    mode: "onBlur",
+  });
 
   function submit(values) {
-    setProfile(values);
-    onCalculate(values);
+    const latestProfile = {
+      name: values.name,
+      age: values.age,
+      gender: values.gender,
+      height: values.height,
+      weight: values.weight,
+      activityLevel: values.activityLevel,
+      preference: profile.preference,
+      goal: profile.goal,
+    };
+    setProfile(latestProfile);
+    onCalculate(latestProfile);
   }
 
   return (

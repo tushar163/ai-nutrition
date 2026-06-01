@@ -1,5 +1,6 @@
 "use client";
 
+import { toast } from "@heroui/react";
 import { useMemo, useState } from "react";
 import { recalculateMealPlan, calculateFoodMacros } from "@/utils/calculateMacros";
 
@@ -40,9 +41,16 @@ export function useNutrition() {
       const data = await response.json();
       if (!response.ok) throw new Error(formatApiError(data));
       setMetrics(data.metrics);
+      toast.success("Metrics calculated", {
+        description: `Target calories: ${data.metrics.targetCalories} kcal`,
+        
+      });
       return data.metrics;
     } catch (err) {
       setError(err.message);
+      toast.danger("Unable to calculate metrics", {
+        description: err.message,
+      });
       return null;
     } finally {
       setLoading("");
@@ -68,15 +76,26 @@ export function useNutrition() {
       setPlan(data.plan);
       setSavedPlanId(null);
       setNotice("Nutrition plan generated.");
+      toast.success("Nutrition plan generated", {
+        description: "Your editable meal plan is ready.",
+      });
     } catch (err) {
       setError(err.message);
+      toast.danger("Unable to generate plan", {
+        description: err.message,
+      });
     } finally {
       setLoading("");
     }
   }
 
   async function savePlan() {
-    if (!plan || !metrics) return;
+    if (!plan || !metrics) {
+      toast.warning("Generate a plan first", {
+        description: "A nutrition plan is required before saving.",
+      });
+      return;
+    }
     setLoading("save");
     setError("");
     setNotice("");
@@ -90,8 +109,14 @@ export function useNutrition() {
       if (!response.ok) throw new Error(formatApiError(data));
       setSavedPlanId(data.planId);
       setNotice("Plan saved to MongoDB.");
+      toast.success("Plan saved", {
+        description: "Your nutrition plan was saved to MongoDB.",
+      });
     } catch (err) {
       setError(err.message);
+      toast.danger("Unable to save plan", {
+        description: err.message,
+      });
     } finally {
       setLoading("");
     }

@@ -20,15 +20,13 @@ export default function DashboardPage() {
     plan,
     savedPlanId,
     loading,
-    error,
-    notice,
     generatePlan,
     calculateMetrics,
     savePlan,
   } = nutrition;
-
   return (
-    <main className="min-h-screen ">
+    
+    <main className="min-h-screen  ">
       <Navbar />
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 xl:grid-cols-[360px_minmax(0,1fr)]">
         <aside className="grid content-start gap-4">
@@ -82,8 +80,6 @@ export default function DashboardPage() {
                 <ExportPdfButton disabled={!plan} savedPlanId={savedPlanId} />
               </div>
             </div>
-            {error ? <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm font-medium text-red-700">{error}</p> : null}
-            {notice ? <p className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm font-medium text-emerald-800">{notice}</p> : null}
           </div>
 
           <FitnessMetrics metrics={metrics} />
@@ -91,18 +87,9 @@ export default function DashboardPage() {
           <div id="nutrition-print" className="print-surface grid gap-5 rounded-lg">
 
             <div className="grid gap-5 ">
-             
+
               <NutritionSummary plan={plan} />
             </div>
-            <MealPlan
-                plan={plan}
-                actions={{
-                  updateFood: nutrition.updateFood,
-                  replaceFood: nutrition.replaceFood,
-                  addFood: nutrition.addFood,
-                  deleteFood: nutrition.deleteFood,
-                }}
-              />
             {plan ? (
               <section className="quiet-panel rounded-xl p-5">
                 <h2 className="text-lg font-semibold text-stone-950">Recommendations</h2>
@@ -115,7 +102,19 @@ export default function DashboardPage() {
             ) : null}
           </div>
         </section>
-       
+
+      </div>
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+
+        <MealPlan
+          plan={plan}
+          actions={{
+            updateFood: nutrition.updateFood,
+            replaceFood: nutrition.replaceFood,
+            addFood: nutrition.addFood,
+            deleteFood: nutrition.deleteFood,
+          }}
+        />
       </div>
     </main>
   );
