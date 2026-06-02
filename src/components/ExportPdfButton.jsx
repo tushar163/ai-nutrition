@@ -17,14 +17,14 @@ export default function ExportPdfButton({ disabled, savedPlanId }) {
 
   return (
     <div className="flex flex-wrap gap-2">
-      <button
+      {/* <button
         type="button"
         disabled={disabled || loading}
         onClick={exportPdf}
         className="rounded-lg border border-stone-300 bg-white px-4 py-3 text-sm font-semibold text-stone-900 hover:border-stone-500 disabled:opacity-60"
       >
         {loading ? "Exporting..." : "Export PDF"}
-      </button>
+      </button> */}
       {savedPlanId ? (
         <a
           href={`/api/export-pdf?planId=${savedPlanId}`}

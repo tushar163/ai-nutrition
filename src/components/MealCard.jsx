@@ -1,6 +1,7 @@
 "use client";
 
 import { FOOD_OPTIONS } from "@/lib/nutritionDatabase";
+import { Button, Input, Label, ListBox, Select, TextField } from "@heroui/react";
 
 export default function MealCard({
   mealKey,
@@ -32,65 +33,73 @@ export default function MealCard({
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-400">
             Foods
           </p>
-          <button
-            type="button"
-            onClick={() => onAddFood(mealKey)}
-            className="rounded-md bg-emerald-700 px-3 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-800"
-          >
+          <Button onClick={() => onAddFood(mealKey)}>
             Add food
-          </button>
+          </Button>
         </div>
 
         <div className="grid gap-3">
           {(meal?.foods || []).map((food, index) => (
             <div key={`${food.name}-${index}`} className="rounded-xl border border-stone-200 bg-stone-50/60 p-3">
               <div className="grid gap-2 md:grid-cols-[minmax(0,1fr)_120px]">
-                <label className="grid gap-1 text-xs font-semibold text-stone-500">
-                  Food
-                  <input
-                    value={food.name || ""}
-                    onChange={(event) => onUpdateFood(mealKey, index, { name: event.target.value })}
-                    className="input bg-white"
-                    aria-label={`${mealKey} food name`}
-                  />
-                </label>
-                <label className="grid gap-1 text-xs font-semibold text-stone-500">
-                  Grams
-                  <input
-                    type="number"
-                    min="1"
-                    value={food.quantity || 0}
-                    onChange={(event) => onUpdateFood(mealKey, index, { quantity: Number(event.target.value) })}
-                    className="input bg-white"
-                    aria-label={`${food.name} quantity in grams`}
-                  />
-                </label>
+                <TextField
+                  className="w-full"
+                  name={`${mealKey}-food-name-${index}`}
+                  value={food.name || ""}
+                  onChange={(val) => onUpdateFood(mealKey, index, { name: val })}
+                >
+                  <Label>Food</Label>
+                  <Input disabled={true} placeholder="Enter food name" />
+                </TextField>
+
+                <TextField
+                  className="w-full"
+                  name={`${mealKey}-food-quantity-${index}`}
+                  value={String(food.quantity || 0)}
+                  onChange={(val) => onUpdateFood(mealKey, index, { quantity: Number(val) })}
+                >
+                  <Label>Grams</Label>
+                  <Input type="number" min="1" placeholder="0" />
+                </TextField>
               </div>
 
               <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_auto]">
-                <select
-                  defaultValue=""
-                  onChange={(event) => {
-                    if (event.target.value) onReplaceFood(mealKey, index, event.target.value);
-                    event.target.value = "";
+                <Select
+                  className="w-full"
+                  placeholder="Replace with local food"
+                  onSelectionChange={(key) => {
+                    if (key) {
+                      onReplaceFood(mealKey, index, String(key));
+                    }
                   }}
-                  className="input bg-white text-sm"
-                  aria-label={`Replace ${food.name}`}
                 >
-                  <option value="">Replace with local food</option>
-                  {FOOD_OPTIONS.map((option) => (
-                    <option key={option.name} value={option.name.toLowerCase()}>
-                      {option.name}
-                    </option>
-                  ))}
-                </select>
-                <button
-                  type="button"
+                  <Label>Replace food</Label>
+                  <Select.Trigger>
+                    <Select.Value />
+                    <Select.Indicator />
+                  </Select.Trigger>
+                  <Select.Popover>
+                    <ListBox>
+                      {FOOD_OPTIONS.map((option) => (
+                        <ListBox.Item
+                          key={option.name.toLowerCase()}
+                          id={option.name.toLowerCase()}
+                          textValue={option.name}
+                        >
+                          {option.name}
+                          <ListBox.ItemIndicator />
+                        </ListBox.Item>
+                      ))}
+                    </ListBox>
+                  </Select.Popover>
+                </Select>
+
+                <Button
+                  variant="danger-soft"
                   onClick={() => onDeleteFood(mealKey, index)}
-                  className="rounded-md border border-red-200 bg-white px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-50"
                 >
                   Delete
-                </button>
+                </Button>
               </div>
 
               <div className="mt-3 grid grid-cols-2 gap-2 text-xs text-stone-600 sm:grid-cols-4">
